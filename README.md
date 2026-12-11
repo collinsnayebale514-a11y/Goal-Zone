@@ -21,8 +21,10 @@ Goal-Zone provides football news, match updates, results, league standings and e
 •League Tables
 
 🎯 Our Mission
+
 To connect football fans around the world with exciting football updates.
  
 ❤️ Thank You
+
 Thank you for visiting Goal-Zone!
 GOAL-ZONE — LIVE THE GAME!
