@@ -2,267 +2,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>GOAL ZONE - Live Football</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GOAL ZONE — live football scores, fixtures, results and news.">
+<title>GOAL ZONE | Football Hub</title>
 <style>
-body {
-    margin: 0;
-    background: #0b141b;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    background: #101f29;
-    padding: 22px;
-    text-align: center;
-    color: #00ff88;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    overflow-x: auto;
-    background: #192a36;
-}
-
-nav button {
-    padding: 15px;
-    background: none;
-    border: none;
-    color: white;
-    font-weight: bold;
-}
-
-h2 {
-    color: #00ff88;
-    padding: 15px;
-}
-
-select {
-    padding: 12px;
-    margin: 15px;
-    width: 90%;
-    background: #20313f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-}
-
-.match {
-    background: #1c2b38;
-    margin: 12px;
-    padding: 18px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.teams {
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.score {
-    font-size: 25px;
-    color: #00ff88;
-    margin: 12px;
-}
-
-.status {
-    color: #00ff88;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: gray;
-}
+:root{--red:#e21b2d;--bg:#090909;--panel:#171719;--muted:#b8b8bd;--line:#303034}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{padding:16px 5%;background:linear-gradient(120deg,#080808,#450811);border-bottom:3px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.8rem;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-weight:bold}nav a:hover{color:#ff6875}
+.hero{padding:48px 6%;background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.48)),radial-gradient(circle at 80% 40%,#79101b,#151515 60%)}
+.tag{display:inline-block;background:var(--red);padding:4px 10px;border-radius:3px;font-size:.78rem;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;margin:14px 0}h1 span,.red{color:var(--red)}
+.hero p{max-width:600px;color:#ddd}
+main{max-width:1150px;margin:auto;padding:28px 5%}
+section{margin-bottom:42px}
+.section-title{font-size:1.6rem;border-left:5px solid var(--red);padding-left:12px;margin:0 0 16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+select,button{font:inherit;border-radius:6px;padding:10px 12px}
+select{background:#242428;color:white;border:1px solid #555;max-width:100%}
+button{background:var(--red);border:0;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:#29292d}.tabs button.active{background:var(--red)}
+.status{color:var(--muted);font-size:.9rem}
+.match-list{display:grid;gap:10px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;background:#202024;border:1px solid #36363b;border-radius:8px;padding:13px}
+.team{font-weight:bold;overflow-wrap:anywhere}.away{text-align:right}
+.score{text-align:center;min-width:78px;font-weight:900;font-size:1.1rem}
+.match-meta{grid-column:1/-1;color:var(--muted);font-size:.82rem;border-top:1px solid #38383d;padding-top:7px}
+.live{color:#ff6674;font-weight:bold}.empty{color:var(--muted);padding:16px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px}
+.card h3{margin:0 0 7px}.card p{color:var(--muted);margin:0}
+.news-card a{display:inline-block;color:#ff7882;font-weight:bold;text-decoration:none;margin-top:10px}
+.news-card a:hover{text-decoration:underline}
+.notice{background:#211114;border:1px solid #6c1722;border-radius:8px;padding:13px;color:#f2dadd}
+footer{text-align:center;padding:24px 5%;border-top:1px solid #333;color:var(--muted)}
+@media(max-width:520px){header{align-items:flex-start}.match{gap:6px;padding:10px}.score{min-width:58px;font-size:1rem}.team{font-size:.9rem}}
 </style>
 </head>
-
 <body>
+<header>
+  <div class="logo">GOAL <span>ZONE</span> ⚽</div>
+  <nav><a href="#home">Home</a><a href="#matches">Live Scores</a><a href="#news">News</a><a href="#leagues">Competitions</a><a href="#dls">DLS</a></nav>
+</header>
 
-<header>⚽ GOAL ZONE</header>
+<section class="hero" id="home">
+  <span class="tag">YOUR FOOTBALL HUB</span>
+  <h1>LIVE THE <span>GAME.</span></h1>
+  <p>Follow live football scores, upcoming fixtures, recent results and the latest football headlines.</p>
+  <a href="#matches"><button type="button">OPEN MATCH CENTRE ↓</button></a>
+</section>
 
-<nav>
-<button onclick="showSection('live')">LIVE</button>
-<button onclick="showSection('fixtures')">FIXTURES</button>
-<button onclick="showSection('results')">RESULTS</button>
-</nav>
+<main>
+<section id="matches">
+  <h2 class="section-title">⚽ Match Centre</h2>
+  <div class="panel">
+    <div class="toolbar">
+      <label for="leagueSelect">Competition:
+        <select id="leagueSelect">
+          <option value="all">All competitions</option>
+          <option value="eng.1">Premier League</option>
+          <option value="esp.1">La Liga</option>
+          <option value="uefa.champions">Champions League</option>
+          <option value="ita.1">Serie A</option>
+          <option value="ger.1">Bundesliga</option>
+          <option value="fra.1">Ligue 1</option>
+        </select>
+      </label>
+      <button id="refreshMatches" type="button">↻ Refresh scores</button>
+    </div>
+    <div class="tabs" aria-label="Match filters">
+      <button class="active" data-tab="live" type="button">🔴 LIVE</button>
+      <button data-tab="upcoming" type="button">📅 UPCOMING</button>
+      <button data-tab="results" type="button">🏁 RESULTS</button>
+    </div>
+    <div id="matchStatus" class="status" aria-live="polite">Loading football matches…</div>
+    <div id="matchList" class="match-list"><div class="empty">Loading matches…</div></div>
+    <p class="status">Scores and fixtures are supplied by ESPN's public scoreboard service. Coverage may vary by competition.</p>
+  </div>
+</section>
 
-<h2>🏆 FOOTBALL CENTRE</h2>
+<section id="news">
+  <h2 class="section-title">📰 Latest Football News</h2>
+  <div class="toolbar">
+    <span id="newsStatus" class="status">Loading headlines…</span>
+    <button id="refreshNews" type="button">↻ Refresh news</button>
+  </div>
+  <div id="newsList" class="grid"><div class="card">Loading football news…</div></div>
+</section>
 
-<select id="league" onchange="loadMatches()">
-<option value="eng.1">Premier League</option>
-<option value="esp.1">La Liga</option>
-<option value="ita.1">Serie A</option>
-<option value="ger.1">Bundesliga</option>
-<option value="fra.1">Ligue 1</option>
-<option value="uefa.champions">Champions League</option>
-</select>
+<section id="leagues">
+  <h2 class="section-title">🏆 Competitions</h2>
+  <div class="grid">
+    <article class="card"><h3>🇬🇧 Premier League</h3><p>English club football updates and match coverage.</p></article>
+    <article class="card"><h3>🇪🇸 La Liga</h3><p>Follow Spanish football and its clubs.</p></article>
+    <article class="card"><h3>🌍 Champions League</h3><p>European club football nights and results.</p></article>
+    <article class="card"><h3>🇮🇹 Serie A</h3><p>Italian league match coverage.</p></article>
+    <article class="card"><h3>🇩🇪 Bundesliga</h3><p>German league match coverage.</p></article>
+    <article class="card"><h3>🇫🇷 Ligue 1</h3><p>French league match coverage.</p></article>
+  </div>
+</section>
 
-<h2 id="heading">🔴 LIVE SCORES</h2>
+<section id="dls">
+  <h2 class="section-title">🎮 Dream League Soccer Zone</h2>
+  <div class="grid">
+    <article class="card"><h3>⚽ DLS Tips</h3><p>Beginner-friendly gameplay tips and practice ideas.</p></article>
+    <article class="card"><h3>👕 Team Kits</h3><p>Explore kit ideas, colours and team identity.</p></article>
+    <article class="card"><h3>🏅 Squad Ideas</h3><p>Learn about formations, player roles and teamwork.</p></article>
+  </div>
+</section>
 
-<div id="matches">
-<p style="padding:20px">Loading football matches...</p>
-</div>
-
-<footer>
-GOAL ZONE ⚽<br>
-Your Home of Football Updates
-</footer>
+<div class="notice">GOAL ZONE is an independent fan website. Match information and news are provided by external services and may occasionally be delayed or unavailable.</div>
+</main>
+<footer>Made for football fans • <strong>GOAL ZONE</strong> ⚽</footer>
 
 <script>
+const leagues = ["eng.1","esp.1","uefa.champions","ita.1","ger.1","fra.1"];
+const matchList = document.getElementById("matchList");
+const matchStatus = document.getElementById("matchStatus");
+const leagueSelect = document.getElementById("leagueSelect");
+const refreshMatches = document.getElementById("refreshMatches");
+const tabs = [...document.querySelectorAll("[data-tab]")];
+let currentTab = "live";
+let allEvents = [];
 
-let currentSection = "live";
-let allMatches = [];
-
-function showSection(section) {
-    currentSection = section;
-    updateDisplay();
+function eventState(event) {
+  const c = event.competitions && event.competitions[0];
+  return (c && c.status && c.status.type && c.status.type.state) ||
+         (event.status && event.status.type && event.status.type.state) || "pre";
 }
-
+function eventTeams(event) {
+  const c = event.competitions && event.competitions[0];
+  return c && c.competitors ? c.competitors : [];
+}
+function teamName(team) {
+  return (team.team && (team.team.displayName || team.team.name)) || "Team";
+}
+function renderMatches() {
+  const selected = allEvents.filter(e => {
+    const state = eventState(e);
+    if (currentTab === "live") return state === "in";
+    if (currentTab === "results") return state === "post";
+    return state !== "in" && state !== "post";
+  });
+  matchList.innerHTML = "";
+  if (!selected.length) {
+    matchList.innerHTML = '<div class="empty">No ' + currentTab + ' matches found for this selection right now.</div>';
+    return;
+  }
+  selected.sort((a,b) => new Date(a.date) - new Date(b.date));
+  selected.slice(0,50).forEach(event => {
+    const teams = eventTeams(event);
+    const home = teams.find(t => t.homeAway === "home") || teams[0] || {};
+    const away = teams.find(t => t.homeAway === "away") || teams[1] || {};
+    const state = eventState(event);
+    const comp = event.competitions && event.competitions[0];
+    const status = (comp && comp.status && comp.status.type && comp.status.type.shortDetail) ||
+                   (event.status && event.status.type && event.status.type.shortDetail) || "";
+    const homeScore = home.score ?? "-";
+    const awayScore = away.score ?? "-";
+    const score = state === "pre" ? "VS" : homeScore + " - " + awayScore;
+    const dateText = event.date ? new Date(event.date).toLocaleString() : "";
+    const row = document.createElement("article");
+    row.className = "match";
+    const homeEl = document.createElement("div"); homeEl.className = "team"; homeEl.textContent = teamName(home);
+    const awayEl = document.createElement("div"); awayEl.className = "team away"; awayEl.textContent = teamName(away);
+    const scoreEl = document.createElement("div"); scoreEl.className = "score"; scoreEl.textContent = score;
+    const meta = document.createElement("div"); meta.className = "match-meta";
+    const league = event.leagueName || (event.season && event.season.name) || "Football";
+    meta.textContent = (state === "in" ? "🔴 LIVE · " : "") + (status || dateText) + " · " + league;
+    if (state === "in") meta.classList.add("live");
+    row.append(homeEl, scoreEl, awayEl, meta);
+    matchList.appendChild(row);
+  });
+}
 async function loadMatches() {
-
-    const league = document.getElementById("league").value;
-    const box = document.getElementById("matches");
-
-    box.innerHTML = "Loading matches...";
-
-    const today = new Date();
-
-    const start = new Date(today);
-    start.setDate(today.getDate() - 1);
-
-    const end = new Date(today);
-    end.setDate(today.getDate() + 7);
-
-    function formatDate(date) {
-        return date.getFullYear() +
-        String(date.getMonth()+1).padStart(2,"0") +
-        String(date.getDate()).padStart(2,"0");
-    }
-
-    const dates = formatDate(start) + "-" + formatDate(end);
-
-    const url =
-    `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${dates}`;
-
-    try {
-
-        const response = await fetch(url);
-
-        if (!response.ok) throw new Error("Could not load scores");
-
-        const data = await response.json();
-
-        allMatches = data.events || [];
-
-        updateDisplay();
-
-    } catch(error) {
-
-        box.innerHTML =
-        "<p>Unable to load matches. Please check your internet and try again.</p>";
-
-    }
+  refreshMatches.disabled = true;
+  matchStatus.textContent = "Updating scores and fixtures…";
+  const chosen = leagueSelect.value;
+  const codes = chosen === "all" ? leagues : [chosen];
+  const today = new Date();
+  const dateString = today.getFullYear() + String(today.getMonth()+1).padStart(2,"0") + String(today.getDate()).padStart(2,"0");
+  try {
+    const results = await Promise.all(codes.map(async code => {
+      const url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + code + "/scoreboard?dates=" + dateString + "&limit=100";
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("One scoreboard could not load");
+      return response.json();
+    }));
+    allEvents = results.flatMap(data => (data.events || []).map(event => ({
+      ...event, leagueName: data.leagues && data.leagues[0] ? data.leagues[0].name : ""
+    })));
+    renderMatches();
+    matchStatus.textContent = "Last checked: " + new Date().toLocaleTimeString();
+  } catch (error) {
+    matchStatus.textContent = "Live match data is temporarily unavailable. Check your connection and try again.";
+    matchList.innerHTML = '<div class="empty">Could not load scores right now. Please refresh later.</div>';
+  } finally {
+    refreshMatches.disabled = false;
+  }
 }
+tabs.forEach(button => button.addEventListener("click", () => {
+  tabs.forEach(b => b.classList.toggle("active", b === button));
+  currentTab = button.dataset.tab;
+  renderMatches();
+}));
+leagueSelect.addEventListener("change", loadMatches);
+refreshMatches.addEventListener("click", loadMatches);
 
-function updateDisplay() {
-
-    const box = document.getElementById("matches");
-
-    const heading = document.getElementById("heading");
-
-    box.innerHTML = "";
-
-    if(currentSection === "live") {
-        heading.innerHTML = "🔴 LIVE SCORES";
-    }
-
-    if(currentSection === "fixtures") {
-        heading.innerHTML = "📅 UPCOMING MATCHES";
-    }
-
-    if(currentSection === "results") {
-        heading.innerHTML = "✅ MATCH RESULTS";
-    }
-
-    const filtered = allMatches.filter(match => {
-
-        const status = match.status?.type?.state;
-
-        if(currentSection === "live") return status === "in";
-
-        if(currentSection === "fixtures") return status === "pre";
-
-        if(currentSection === "results") return status === "post";
-
-        return false;
-
+const newsList = document.getElementById("newsList");
+const newsStatus = document.getElementById("newsStatus");
+const refreshNews = document.getElementById("refreshNews");
+async function loadNews() {
+  refreshNews.disabled = true;
+  newsStatus.textContent = "Getting the latest headlines…";
+  try {
+    const rss = "https://news.google.com/rss/search?q=football&hl=en-US&gl=US&ceid=US:en";
+    const url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("News feed unavailable");
+    const data = await response.json();
+    if (data.status !== "ok" || !data.items || !data.items.length) throw new Error("No news returned");
+    newsList.innerHTML = "";
+    data.items.slice(0,9).forEach(item => {
+      const card = document.createElement("article"); card.className = "card news-card";
+      const title = document.createElement("h3"); title.textContent = item.title || "Football update";
+      const date = document.createElement("p"); date.textContent = item.pubDate ? new Date(item.pubDate).toLocaleString() : "Recently published";
+      const link = document.createElement("a"); link.href = item.link; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Read full story →";
+      card.append(title,date,link); newsList.appendChild(card);
     });
-
-    if(filtered.length === 0) {
-        box.innerHTML = "<p style='padding:20px'>No matches available in this section right now.</p>";
-        return;
-    }
-
-    filtered.forEach(match => {
-
-        const competition = match.competitions?.[0];
-
-        if(!competition) return;
-
-        const teams = competition.competitors || [];
-
-        const home = teams.find(t => t.homeAway === "home");
-        const away = teams.find(t => t.homeAway === "away");
-
-        if(!home || !away) return;
-
-        const homeScore = home.score ?? "-";
-        const awayScore = away.score ?? "-";
-
-        const status = match.status?.type?.shortDetail || "";
-
-        const card = document.createElement("div");
-
-        card.className = "match";
-
-        card.innerHTML = `
-            <div style="color:#00ff88">
-                ${match.name || "Football Match"}
-            </div>
-
-            <p class="teams">
-                ${home.team.displayName}
-                VS
-                ${away.team.displayName}
-            </p>
-
-            <div class="score">
-                ${homeScore} - ${awayScore}
-            </div>
-
-            <div class="status">
-                ${status}
-            </div>
-        `;
-
-        box.appendChild(card);
-
-    });
-
+    newsStatus.textContent = "Headlines updated: " + new Date().toLocaleTimeString();
+  } catch (error) {
+    newsList.innerHTML = '<div class="card">News is temporarily unavailable. Please check your internet connection and try again.</div>';
+    newsStatus.textContent = "News feed temporarily unavailable.";
+  } finally { refreshNews.disabled = false; }
 }
-
-loadMatches();
-
+refreshNews.addEventListener("click", loadNews);
+loadMatches(); loadNews();
 setInterval(loadMatches, 60000);
-
+setInterval(loadNews, 15 * 60 * 1000);
 </script>
-
 </body>
 </html>
