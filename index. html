@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GOAL-ZONE | Football World</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#101010;
+color:white;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:#080808;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:3px solid #e50914;
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#ff202b;
+}
+
+.logo span{
+color:white;
+}
+
+.menu{
+display:flex;
+gap:18px;
+overflow-x:auto;
+padding:15px;
+background:#191919;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+white-space:nowrap;
+}
+
+.menu a:hover{
+color:red;
+}
+
+.hero{
+padding:55px 20px;
+text-align:center;
+background:linear-gradient(120deg,#3c0000,#111,#240000);
+}
+
+.hero h1{
+font-size:38px;
+color:#ff202b;
+margin-bottom:15px;
+}
+
+.hero p{
+line-height:1.7;
+color:#ddd;
+}
+
+.btn{
+display:inline-block;
+background:#e50914;
+color:white;
+padding:13px 22px;
+margin-top:20px;
+border-radius:6px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.container{
+padding:25px 15px;
+}
+
+.title{
+font-size:23px;
+color:#ff202b;
+margin-bottom:20px;
+border-left:5px solid red;
+padding-left:12px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:15px;
+}
+
+.card{
+background:#202020;
+padding:20px;
+border-radius:12px;
+border:1px solid #333;
+margin-bottom:12px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+border-color:red;
+}
+
+.card h3{
+margin-bottom:12px;
+}
+
+.card p{
+color:#ccc;
+line-height:1.6;
+}
+
+.card a{
+display:inline-block;
+margin-top:13px;
+color:#ff3039;
+text-decoration:none;
+font-weight:bold;
+}
+
+.score{
+font-size:27px;
+font-weight:bold;
+color:#ff3039;
+margin:15px 0;
+}
+
+.badge{
+background:#e50914;
+padding:5px 9px;
+border-radius:4px;
+font-size:12px;
+}
+
+input{
+width:100%;
+padding:15px;
+border:1px solid #444;
+background:#202020;
+color:white;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+button{
+background:#e50914;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3039;
+}
+
+footer{
+background:#080808;
+text-align:center;
+padding:35px 15px;
+border-top:3px solid red;
+color:#aaa;
+line-height:2;
+}
+
+footer h2{
+color:red;
+}
+
+.small{
+font-size:12px;
+color:#aaa;
+}
+
+@media(max-width:500px){
+.hero h1{
+font-size:30px;
+}
+
+.logo{
+font-size:22px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">GOAL<span>-ZONE</span> ⚽</div>
+<span class="badge">FOOTBALL HUB</span>
+</header>
+
+<nav class="menu">
+<a href="#home">HOME</a>
+<a href="#live">LIVE SCORES</a>
+<a href="#fixtures">FIXTURES</a>
+<a href="#news">NEWS</a>
+<a href="#leagues">LEAGUES</a>
+<a href="#transfers">TRANSFERS</a>
+<a href="#players">PLAYERS</a>
+<a href="#watch">WATCH</a>
+</nav>
+
+<section class="hero" id="home">
+
+<h1>WELCOME TO GOAL-ZONE</h1>
+
+<p>
+YOUR WORLD OF FOOTBALL 🌍
+
+<br>
+Get the latest football news, live scores,
+match fixtures, transfers and everything
+happening in the beautiful game.
+</p>
+
+<a href="#live" class="btn">EXPLORE FOOTBALL</a>
+
+</section>
+
+<section class="container" id="live">
+
+<h2 class="title">🔴 LIVE FOOTBALL SCORES</h2>
+
+<button onclick="loadScores()">REFRESH SCORES ↻</button>
+
+<p class="small">
+Scores are retrieved from ESPN. Live availability
+depends on scheduled matches.
+</p>
+
+<br>
+
+<div id="scores">
+<div class="card">Loading football scores...</div>
+</div>
+
+</section>
+
+<section class="container" id="fixtures">
+
+<h2 class="title">📅 MATCH FIXTURES</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🏴 Premier League</h3>
+<p>English football fixtures and results.</p>
+<a href="https://www.espn.com/soccer/schedule/_/league/eng.1" target="_blank">VIEW MATCHES →</a>
+</div>
+
+<div class="card">
+<h3>🇪🇸 La Liga</h3>
+<p>Spanish football matches.</p>
+<a href="https://www.espn.com/soccer/schedule/_/league/esp.1" target="_blank">VIEW MATCHES →</a>
+</div>
+
+<div class="card">
+<h3>🏆 Champions League</h3>
+<p>Europe's biggest club competition.</p>
+<a href="https://www.espn.com/soccer/schedule/_/league/uefa.champions" target="_blank">VIEW MATCHES →</a>
+</div>
+
+<div class="card">
+<h3>🇮🇹 Serie A</h3>
+<p>Italian football fixtures.</p>
+<a href="https://www.espn.com/soccer/schedule/_/league/ita.1" target="_blank">VIEW MATCHES →</a>
+</div>
+
+<div class="card">
+<h3>🇩🇪 Bundesliga</h3>
+<p>German football matches.</p>
+<a href="https://www.espn.com/soccer/schedule/_/league/ger.1" target="_blank">VIEW MATCHES →</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="news">
+
+<h2 class="title">📰 FOOTBALL NEWS</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🌍 World Football</h3>
+<p>Discover the latest international football headlines.</p>
+<a href="https://news.google.com/search?q=world+football" target="_blank">READ NEWS →</a>
+</div>
+
+<div class="card">
+<h3>🏴 Premier League News</h3>
+<p>Get updates from English football.</p>
+<a href="https://news.google.com/search?q=premier+league" target="_blank">READ NEWS →</a>
+</div>
+
+<div class="card">
+<h3>🏆 Champions League</h3>
+<p>European football stories and updates.</p>
+<a href="https://news.google.com/search?q=UEFA+Champions+League" target="_blank">READ NEWS →</a>
+</div>
+
+<div class="card">
+<h3>🇪🇸 Spanish Football</h3>
+<p>Latest Barcelona, Real Madrid and La Liga news.</p>
+<a href="https://news.google.com/search?q=La+Liga" target="_blank">READ NEWS →</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="transfers">
+
+<h2 class="title">🔄 TRANSFER CENTRE</h2>
+
+<div class="card">
+<h3>🔥 Latest Transfer News</h3>
+<p>Follow transfer rumours, confirmed deals and player movements.</p>
+<a href="https://www.bbc.com/sport/football/transfers" target="_blank">EXPLORE TRANSFERS →</a>
+</div>
+
+</section>
+
+<section class="container" id="leagues">
+
+<h2 class="title">🏆 FOOTBALL LEAGUES</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Premier League</h3>
+<a href="https://www.espn.com/soccer/standings/_/league/eng.1" target="_blank">LEAGUE TABLE →</a>
+</div>
+
+<div class="card">
+<h3>La Liga</h3>
+<a href="https://www.espn.com/soccer/standings/_/league/esp.1" target="_blank">LEAGUE TABLE →</a>
+</div>
+
+<div class="card">
+<h3>Serie A</h3>
+<a href="https://www.espn.com/soccer/standings/_/league/ita.1" target="_blank">LEAGUE TABLE →</a>
+</div>
+
+<div class="card">
+<h3>Bundesliga</h3>
+<a href="https://www.espn.com/soccer/standings/_/league/ger.1" target="_blank">LEAGUE TABLE →</a>
+</div>
+
+<div class="card">
+<h3>Ligue 1</h3>
+<a href="https://www.espn.com/soccer/standings/_/league/fra.1" target="_blank">LEAGUE TABLE →</a>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="players">
+
+<h2 class="title">⭐ FOOTBALL SUPERSTARS</h2>
+
+<input
+type="text"
+id="search"
+placeholder="Search your favourite player..."
+onkeyup="searchPlayers()"
+>
+
+<div class="grid" id="playerList">
+
+<div class="card player">
+<h3>🇧🇷 Neymar Jr</h3>
+<p>Brazilian football superstar.</p>
+</div>
+
+<div class="card player">
+<h3>🇵🇹 Cristiano Ronaldo</h3>
+<p>Portuguese football superstar.</p>
+</div>
+
+<div class="card player">
+<h3>🇦🇷 Lionel Messi</h3>
+<p>Argentine football superstar.</p>
+</div>
+
+<div class="card player">
+<h3>🇫🇷 Kylian Mbappe</h3>
+<p>French football superstar.</p>
+</div>
+
+<div class="card player">
+<h3>🇳🇴 Erling Haaland</h3>
+<p>Norwegian football striker.</p>
+</div>
+
+<div class="card player">
+<h3>🇪🇬 Mohamed Salah</h3>
+<p>Egyptian football superstar.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="container" id="watch">
+
+<h2 class="title">📺 FOOTBALL WATCH</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🎬 Match Highlights</h3>
+<p>Find football match highlights.</p>
+<a href="https://www.youtube.com/results?search_query=football+match+highlights" target="_blank">WATCH HIGHLIGHTS →</a>
+</div>
+
+<div class="card">
+<h3>⚽ Football Videos</h3>
+<p>Watch football skills, goals and interviews.</p>
+<a href="https://www.youtube.com/results?search_query=football+best+goals" target="_blank">WATCH VIDEOS →</a>
+</div>
+
+<div class="card">
+<h3>📺 Official Football</h3>
+<p>Find authorised football viewing services.</p>
+<a href="https://www.premierleague.com/" target="_blank">EXPLORE →</a>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>⚽ GOAL-ZONE</h2>
+
+<p>YOUR HOME OF FOOTBALL 🌍</p>
+
+<p>News | Scores | Transfers | Fixtures</p>
+
+<p>© 2026 GOAL-ZONE. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+async function loadScores(){
+
+const box=document.getElementById("scores");
+
+box.innerHTML='<div class="card">Loading scores...</div>';
+
+const leagues=[
+{name:"Premier League",id:"eng.1"},
+{name:"La Liga",id:"esp.1"},
+{name:"Champions League",id:"uefa.champions"},
+{name:"Serie A",id:"ita.1"},
+{name:"Bundesliga",id:"ger.1"},
+{name:"Ligue 1",id:"fra.1"}
+];
+
+try{
+
+const results=await Promise.all(
+leagues.map(async league=>{
+
+const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+league.id+"/scoreboard";
+
+const response=await fetch(url);
+
+if(!response.ok)throw Error("Unavailable");
+
+const data=await response.json();
+
+return {
+name:league.name,
+events:data.events||[]
+};
+
+})
+);
+
+box.innerHTML="";
+
+let count=0;
+
+results.forEach(league=>{
+
+league.events.forEach(match=>{
+
+const teams=match.competitions?.[0]?.competitors||[];
+
+const home=teams.find(t=>t.homeAway==="home");
+const away=teams.find(t=>t.homeAway==="away");
+
+if(!home||!away)return;
+
+count++;
+
+const card=document.createElement("div");
+card.className="card";
+
+const title=document.createElement("h3");
+title.textContent=league.name;
+
+const names=document.createElement("p");
+names.textContent=home.team.displayName+" vs "+away.team.displayName;
+
+const score=document.createElement("div");
+score.className="score";
+score.textContent=(home.score??"-")+" : "+(away.score??"-");
+
+const status=document.createElement("p");
+status.textContent=match.status?.type?.description||"Scheduled";
+
+card.append(title,names,score,status);
+
+box.appendChild(card);
+
+});
+
+});
+
+if(count===0){
+
+box.innerHTML='<div class="card">No matches currently listed. Check again later.</div>';
+
+}
+
+}catch(error){
+
+box.innerHTML='<div class="card">Scores could not load. Check your internet connection and try again.</div>';
+
+}
+
+}
+
+function searchPlayers(){
+
+const input=document.getElementById("search").value.toLowerCase();
+
+document.querySelectorAll(".player").forEach(player=>{
+
+player.style.display=
+player.textContent.toLowerCase().includes(input)
+?"block":"none";
+
+});
+
+}
+
+loadScores();
+
+setInterval(loadScores,300000);
+
+</script>
+
+</body>
+</html>
